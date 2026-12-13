@@ -10,7 +10,7 @@ Built with plain HTML, CSS, and JavaScript. No framework, no build step.
 
 ## Features
 
-- Dark theme throughout
+- Dark theme throughout, with a different colour theme and faint line-art background on each page (plane, car, nature, train, circuit)
 - Blog with a working tag filter (`blog.html?tag=python`, etc.)
 - RSS feed at `/rss.xml`, with a styled preview page for browsers
 - Randomly-colored hover effects on links and tags
@@ -26,7 +26,8 @@ blog/                Individual blog posts
 images/projects/     Screenshots used in blog posts
 rss.xml              RSS feed
 rss-style.xsl        Makes rss.xml render as a readable page in-browser
-styles.css
+styles.css           Layout, page colour themes, background layer
+doodles.css          The background drawings (one per theme)
 script.js
 ```
 

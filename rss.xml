@@ -8,6 +8,14 @@
     <language>en-us</language>
 
     <item>
+      <title>Taking a coursework project and making it real</title>
+      <link>https://rashidraihan.github.io/blog/museum-booking.html</link>
+      <guid>https://rashidraihan.github.io/blog/museum-booking.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Taking my NSU museum ticket booking system, fixing it up, and putting it online with QR code tickets and email confirmations.</description>
+    </item>
+
+    <item>
       <title>Teaching a model to smell malware</title>
       <link>https://rashidraihan.github.io/blog/deepsurf.html</link>
       <guid>https://rashidraihan.github.io/blog/deepsurf.html</guid>

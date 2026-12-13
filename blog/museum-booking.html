@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Taking a coursework project and making it real, Raihan Rashid</title>
+
+  <link rel="preload" href="../styles.css?v=6.4" as="style">
+  <link rel="preload" href="../script.js?v=6.4" as="script">
+
+  <link rel="stylesheet" href="../styles.css?v=6.4">
+  <link rel="stylesheet" href="../doodles.css?v=6.4">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="../tabphoto.ico" type="image/x-icon">
+
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#262624">
+
+  <meta name="description" content="Turning my NSU museum ticket booking project into a live app, with accounts, QR code tickets and email confirmations.">
+
+  <meta property="og:title" content="Taking a coursework project and making it real">
+  <meta property="og:description" content="Turning my NSU museum ticket booking project into a live app, with accounts, QR code tickets and email confirmations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rashidraihan.github.io/blog/museum-booking.html">
+  <meta property="og:image" content="https://rashidraihan.github.io/images/projects/museum-booking.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taking a coursework project and making it real">
+  <meta name="twitter:description" content="Turning my NSU museum ticket booking project into a live app, with accounts, QR code tickets and email confirmations.">
+  <meta name="twitter:image" content="https://rashidraihan.github.io/images/projects/museum-booking.png">
+
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="Raihan Rashid's Blog" href="../rss.xml">
+</head>
+<body class="dark theme-car">
+
+  <div class="container">
+    <div class="hero">
+      <div class="logo-wordmark">Raihan's Blog</div>
+      <p class="hero-subtitle">Build logs, and whatever else I figure out along the way</p>
+    </div>
+
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <div class="desktop-nav">
+          <a href="../index.html" class="nav-link" data-value="home">home</a>
+          <a href="../blog.html" class="nav-link" data-value="blog">blog</a>
+          <a href="https://github.com/rashidraihan" target="_blank" class="nav-link" data-value="github">github</a>
+          <a href="../socials.html" class="nav-link" data-value="socials">socials</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <article class="post">
+        <h1 class="post-title">Taking a coursework project and making it real</h1>
+        <p class="post-date">Dec 13, 2026</p>
+        <div class="post-tags">
+          <a href="../blog.html?tag=web" class="tag">#web</a>
+          <a href="../blog.html?tag=security" class="tag">#security</a>
+        </div>
+
+        <hr class="post-divider">
+
+        <p>The Online Ticket Booking System of a Museum started as a team project at North South University. It ran on XAMPP on my own laptop, it had bugs, and it never went anywhere after the grade. When I came back to it, I wanted it online, working properly, and something I'd be happy to show a stranger.</p>
+
+        <h2>What it does</h2>
+
+        <p>It's built for the Dacca Automobile Museum. A visitor registers, books a visit, gets a confirmation email, and ends up with a printable ticket with a QR code on it. Every booking gets a reference number like <code>MUS-000001</code>. The back end is PHP 8 and MySQL, with PHPMailer for the email. You can try it at the <a href="https://dacca-car-museum.infinityfree.me" target="_blank" class="rc-underline">live demo</a>, and the code is on <a href="https://github.com/rashidraihan/museum_ticket_booking" target="_blank" class="rc-underline">GitHub</a>.</p>
+
+        <img src="../images/projects/museum-booking.png" alt="Home page of the Dacca Automobile Museum ticket booking site" class="post-image">
+        <p class="post-image-caption">The home page of the live demo.</p>
+
+        <h2>The boring parts that matter</h2>
+
+        <p>Most of the cleanup isn't visible. Passwords are hashed, and sign-up enforces a strong-password rule: 8 or more characters, an uppercase letter and a number. Forms are protected against CSRF, database queries use prepared statements, and every booking is validated on the server, not just in the browser. None of that shows in a screenshot, but a booking system that stores people's details has no business skipping it.</p>
+
+        <h2>A ticket you can check</h2>
+
+        <p>The ticket was the part I enjoyed most. Visitors can print it or save it as a PNG or JPEG, and the QR code on it opens a verification page that checks a signed token and confirms the ticket is genuine.</p>
+
+        <img src="../images/projects/museum-ticket.png" alt="A museum ticket with visitor details and a QR code" class="post-image">
+        <p class="post-image-caption">One ticket admits everyone in the booking. This one is demo data.</p>
+
+        <h2>Getting it online</h2>
+
+        <p>I put it on InfinityFree, a free host. The catch is that it blocks PHP's <code>mail()</code> function, so confirmation emails have to go through SMTP. That's what PHPMailer is for, and emails stay off until SMTP details are added to <code>config.php</code>.</p>
+
+        <h2>The data side</h2>
+
+        <p>I also wrote a set of SQL queries for the bookings: monthly trends, popular places, repeat visitors and month-over-month change, using CTEs and window functions. A <code>sample_data.sql</code> file fills the database with demo bookings, so the queries have something to work on.</p>
+
+        <h2>What's next</h2>
+
+        <p>I want to grow this into a full museum website, building each feature from scratch so I understand every piece of it.</p>
+
+        <hr class="post-divider">
+
+        <nav class="post-nav">
+          <a href="#" data-random-post class="rc-underline">Random</a>
+          <span class="sep">&middot;</span>
+          <a href="deepsurf.html" class="rc-underline">Older &rarr;</a>
+        </nav>
+
+        <div class="pre-footer-tags">
+          <p class="tag-filter-heading">View posts by tag</p>
+          <div class="tag-filter-bar">
+            <a href="../blog.html?tag=machine-learning" class="tag">#machine-learning</a>
+            <a href="../blog.html?tag=security" class="tag">#security</a>
+            <a href="../blog.html?tag=healthcare" class="tag">#healthcare</a>
+            <a href="../blog.html?tag=python" class="tag">#python</a>
+            <a href="../blog.html?tag=systems" class="tag">#systems</a>
+            <a href="../blog.html?tag=web" class="tag">#web</a>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <a href="https://github.com/rashidraihan/rashidraihan.github.io" target="_blank" class="footer-github" aria-label="View source on GitHub"><i class="fab fa-github"></i></a>
+    <p>&copy; Raihan Rashid 2026 &middot; <a href="https://github.com/rashidraihan/rashidraihan.github.io" target="_blank" class="rc-underline">This site is open source!</a> &middot; <a href="../rss.xml" class="rc-underline">RSS</a></p>
+  </footer>
+
+  <script src="../script.js?v=6.4"></script>
+</body>
+</html>

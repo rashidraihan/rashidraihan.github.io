@@ -1,5 +1,5 @@
 // === CACHE BUSTING AND VERSION CONTROL ===
-const SITE_VERSION = '6.2';
+const SITE_VERSION = '6.4';
 
 if (localStorage.getItem('siteVersion') !== SITE_VERSION) {
   console.log('New version detected:', SITE_VERSION);
@@ -25,11 +25,10 @@ if (localStorage.getItem('siteVersion') !== SITE_VERSION) {
 
 // === CONFIGURATION ===
 const CONFIG = {
-  starCount: 50,
   letters: "10101010101010101010101010101010101010101010101010101010101010101010",
-  linkColors: ['#4a9eff', '#ff5c5c', '#ff6ec7', '#4ade80', '#ff9a3d', '#b388ff', '#ffd93d'],
   // Every post on the site, used by the "random post" link
   posts: [
+    'blog/museum-booking.html',
     'blog/deepsurf.html',
     'blog/stroke-prediction.html',
     'blog/turtle-shell.html',
@@ -37,40 +36,18 @@ const CONFIG = {
   ]
 };
 
-// === DOM ELEMENTS ===
-const elements = {
-  spaceBg: document.getElementById('spaceBg'),
-  contactForm: document.getElementById('contactForm')
-};
+// === PAGE COLOURS ===
+// Each page has its own colours, set in styles.css (--accent, --accent2, --accent3).
+// We read them here so the cycling link colours always match the current page.
+const pageColors = ['--accent', '--accent2', '--accent3'].map(name =>
+  getComputedStyle(document.body).getPropertyValue(name).trim()
+);
 
 function randomColor() {
-  return CONFIG.linkColors[Math.floor(Math.random() * CONFIG.linkColors.length)];
+  return pageColors[Math.floor(Math.random() * pageColors.length)];
 }
 
 // === ANIMATIONS ===
-function createStars() {
-  if (!elements.spaceBg) return;
-
-  for (let i = 0; i < CONFIG.starCount; i++) {
-    const star = document.createElement('div');
-    star.classList.add('star');
-
-    const posX = Math.random() * 100;
-    const posY = Math.random() * 100;
-    const size = Math.random() * 3;
-    const delay = Math.random() * 5;
-
-    star.style.left = `${posX}%`;
-    star.style.top = `${posY}%`;
-    star.style.width = `${size}px`;
-    star.style.height = `${size}px`;
-    star.style.animationDelay = `${delay}s`;
-    star.style.opacity = '0.15';
-
-    elements.spaceBg.appendChild(star);
-  }
-}
-
 // Scrambles a nav link's own text directly (no overlay box — this is
 // what makes it render cleanly against the blurred sticky header).
 function setupNavGlitch() {
@@ -209,6 +186,7 @@ function setupMobileTagDelay() {
   document.querySelectorAll('.tag[href]').forEach(tag => {
     const href = tag.getAttribute('href');
     if (href.startsWith('#')) return;
+    if (tag.target === '_blank') return; // opens in a new tab, no need to delay
 
     tag.addEventListener('click', function(e) {
       if (this.dataset.tagDelayed) return; // second tap: let it through
@@ -276,18 +254,6 @@ function highlightCurrentPage() {
   });
 }
 
-// === FORM HANDLING ===
-function handleContactForm() {
-  if (!elements.contactForm) return;
-
-  elements.contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const name = document.getElementById('name').value;
-    alert(`Thank you for your message, ${name}! I'll get back to you soon.`);
-    this.reset();
-  });
-}
-
 // === INITIALIZATION ===
 function init() {
   setupNavGlitch();
@@ -299,7 +265,6 @@ function init() {
   setupMobileTagDelay();
   setupYearTags();
   highlightCurrentPage();
-  handleContactForm();
 }
 
 document.addEventListener('DOMContentLoaded', init);
