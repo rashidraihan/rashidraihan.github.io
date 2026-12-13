@@ -10,7 +10,7 @@ Built with plain HTML, CSS, and JavaScript. No framework, no build step.
 
 ## Features
 
-- Dark theme throughout, with a different colour theme and faint line-art background on each page (plane, car, nature, train, circuit)
+- Dark theme throughout, with a different colour theme and faint line-art background on each page (circuits, cars, nature, plus one per blog post that matches what the post is about)
 - Blog with a working tag filter (`blog.html?tag=python`, etc.)
 - RSS feed at `/rss.xml`, with a styled preview page for browsers
 - Randomly-colored hover effects on links and tags

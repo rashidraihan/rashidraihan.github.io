@@ -1,5 +1,5 @@
 // === CACHE BUSTING AND VERSION CONTROL ===
-const SITE_VERSION = '6.5';
+const SITE_VERSION = '6.6';
 
 // Storage can be blocked (some private modes), so every step is wrapped in try/catch.
 let needsRefresh = false;

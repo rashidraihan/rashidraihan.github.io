@@ -19,13 +19,25 @@ body.theme-nature {         /* socials: mountains and trees */
   --bg: #0f1a14; --text: #e8f0dc; --muted: #9db09a;
   --accent: #f2c230; --accent2: #7bd88f; --accent3: #f29e4c;
 }
-body.theme-train {          /* some posts: trains */
-  --bg: #1b1f24; --text: #dde2e7; --muted: #93a0ad;
-  --accent: #e8a93a; --accent2: #6fb7d6; --accent3: #d9795c;
+body.theme-museum {         /* museum post: black and lime, like the museum site */
+  --bg: #0b0b0b; --text: #f2f2ee; --muted: #a3a3a0;
+  --accent: #c6f700; --accent2: #e6ffa0; --accent3: #9ad200;
 }
-body.theme-circuit {        /* tech posts: circuits and code */
+body.theme-malware {        /* DeepSurf post: network radar */
+  --bg: #08161f; --text: #e3f2f6; --muted: #8fb2bd;
+  --accent: #22d3ee; --accent2: #ff5c6c; --accent3: #ffc857;
+}
+body.theme-health {         /* stroke prediction post: heart and ECG */
+  --bg: #1c0f16; --text: #f6e9ee; --muted: #bf9fab;
+  --accent: #ff5d7a; --accent2: #ff9a8b; --accent3: #ffd166;
+}
+body.theme-shell {          /* Turtle Shell post: terminal */
   --bg: #14111f; --text: #ece8f7; --muted: #a59ebf;
   --accent: #b388ff; --accent2: #66e0c8; --accent3: #ff7ab6;
+}
+body.theme-hello {          /* Hello post: friendly robot */
+  --bg: #10142a; --text: #e8ecff; --muted: #9aa6d6;
+  --accent: #7c9cff; --accent2: #ff8ad1; --accent3: #ffd166;
 }
 
 /* ===== BACKGROUND DRAWING =====
