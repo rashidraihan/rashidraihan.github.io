@@ -1,26 +1,25 @@
 // === CACHE BUSTING AND VERSION CONTROL ===
-const SITE_VERSION = '6.4';
+const SITE_VERSION = '6.5';
 
-if (localStorage.getItem('siteVersion') !== SITE_VERSION) {
-  console.log('New version detected:', SITE_VERSION);
+// Storage can be blocked (some private modes), so every step is wrapped in try/catch.
+let needsRefresh = false;
+try {
+  needsRefresh = localStorage.getItem('siteVersion') !== SITE_VERSION;
+} catch (e) {}
 
-  if ('caches' in window) {
-    caches.keys().then((cacheNames) => {
-      cacheNames.forEach((cacheName) => caches.delete(cacheName));
-    });
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      registrations.forEach((registration) => registration.unregister());
-    });
-  }
-
-  sessionStorage.clear();
-  localStorage.clear();
-  localStorage.setItem('siteVersion', SITE_VERSION);
-
-  window.location.reload();
+if (needsRefresh) {
+  try {
+    if ('caches' in window) {
+      caches.keys().then((names) => names.forEach((name) => caches.delete(name)));
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((list) => list.forEach((r) => r.unregister()));
+    }
+    sessionStorage.clear();
+    localStorage.clear();
+    localStorage.setItem('siteVersion', SITE_VERSION);   // set BEFORE reloading, or we would reload forever
+    window.location.reload();
+  } catch (e) {}
 }
 
 // === CONFIGURATION ===

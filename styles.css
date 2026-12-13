@@ -1,15 +1,15 @@
 /* ===== PAGE THEMES =====
-   Each page sets a theme class on <body> (e.g. theme-plane).
+   Each page sets a theme class on <body> (e.g. theme-car).
    A theme is just a set of colours. Change a number here and that page changes.
    --bg background | --text main text | --muted quieter text | --accent / --accent2 / --accent3 highlight colours */
 body {                      /* default = car theme */
   --bg: #262624; --text: #ece9e1; --muted: #a8a59b;
   --accent: #e2805f; --accent2: #f2b84b; --accent3: #e86a92;
-  --doodle-opacity: 0.1;    /* how visible the background drawing is (0 = hidden, 1 = solid) */
+  --doodle-opacity: 0.07;   /* how visible the background drawing is (0 = hidden, 1 = solid) */
 }
-body.theme-plane {          /* home: aeroplanes */
-  --bg: #0b1220; --text: #e6edf7; --muted: #8fa3bf;
-  --accent: #5cc0ff; --accent2: #7c8cff; --accent3: #ffb86b;
+body.theme-paper {          /* home: light paper + circuits */
+  --bg: #f5f2eb; --text: #1a1a18; --muted: #5e5c55;
+  --accent: #b3122a; --accent2: #7d0e20; --accent3: #c0243c;
 }
 body.theme-car {            /* blog list: cars */
   --bg: #262624; --text: #ece9e1; --muted: #a8a59b;
@@ -97,19 +97,6 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.logo-wordmark:before {
-  content: '🌴';
-  position: absolute;
-  left: -0.3em;
-  top: -0.55em;
-  font-size: 1.6em;
-  opacity: 0.22;
-  filter: blur(1px) grayscale(1) brightness(0);
-  transform: rotate(-8deg);
-  pointer-events: none;
-  z-index: -1;
 }
 
 .hero-subtitle {
@@ -300,18 +287,25 @@ main {
   -webkit-mask-image: conic-gradient(#000 calc(var(--tag-angle)), transparent 0deg);
   mask-image: conic-gradient(#000 calc(var(--tag-angle)), transparent 0deg);
   pointer-events: none;
-  transition: --tag-angle 0.6s ease;
+  opacity: 0;   /* hidden when idle: a 0-degree mask still leaves a tiny dot on some screens */
+  transition: --tag-angle 0.6s ease, opacity 0s linear 0.6s;   /* hide only after the ring has unwound */
 }
 
 .tag:hover:before,
 .tag.tag-tap:before {
   --tag-angle: 360deg;
+  opacity: 1;
+  transition: --tag-angle 0.6s ease, opacity 0s;
 }
 
 .tag.tag-active {
   color: var(--text);
   font-weight: 600;
   --tag-angle: 360deg;
+}
+
+.tag.tag-active:before {
+  opacity: 1;
 }
 
 .tag-filter-bar {
@@ -457,7 +451,7 @@ main {
 
 .post code {
   font-family: 'Fira Code', monospace;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: color-mix(in srgb, var(--text) 10%, transparent);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   font-size: 0.9em;
